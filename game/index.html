@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwing — Golden Hour Courier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720"></canvas>
+  <div id="vignette"></div>
+  <section id="briefing" class="panel hidden">
+    <p class="kicker">EMBERWING AIR COURIER · VALLEY OF THE LONG LIGHT</p>
+    <h1 id="brief-title">Sortie 1 — Ring Run</h1>
+    <p id="brief-body"></p>
+    <div class="brief-grid">
+      <div><span>GOAL</span><strong id="brief-goal"></strong></div>
+      <div><span>PAR TIME</span><strong id="brief-par"></strong></div>
+      <div><span>FUEL</span><strong id="brief-fuel"></strong></div>
+      <div><span>BONUS</span><strong id="brief-bonus"></strong></div>
+    </div>
+    <button id="launch" type="button">Throttle up — fly the sortie</button>
+    <p class="keys">W/S throttle · mouse or arrows pitch &amp; bank · A/D rudder · F flaps · G gear · B brake<br>
+    C cockpit / chase · Space drop parcel · P pause · R restart · M mute</p>
+  </section>
+  <section id="debrief" class="panel hidden">
+    <p class="kicker">SORTIE DEBRIEF</p>
+    <h1 id="debrief-title">Delivered</h1>
+    <div id="debrief-lines"></div>
+    <button id="next" type="button">Next sortie</button>
+  </section>
+  <div id="toast" class="hidden"></div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

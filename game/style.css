@@ -1,0 +1,48 @@
+/* Emberwing shell: the canvas is the game; HTML carries only briefing cards. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #171226; overflow: hidden; }
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #fff7ea;
+  display: grid; place-items: center;
+}
+#stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+#vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(24, 10, 38, .42) 100%);
+}
+.panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(620px, 88%); padding: 30px 36px 26px;
+  background: linear-gradient(160deg, rgba(28, 20, 52, .92), rgba(64, 32, 54, .9));
+  border: 1px solid rgba(255, 190, 110, .55); border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 230, 190, .25);
+  text-align: center; backdrop-filter: blur(3px);
+}
+.hidden { display: none !important; }
+.kicker { margin: 0 0 8px; letter-spacing: .28em; font-size: 11px; color: #ffbe6e; font-weight: 700; }
+.panel h1 { margin: 0 0 12px; font-size: 38px; line-height: 1.05; font-weight: 800; letter-spacing: .01em; }
+.panel p { line-height: 1.55; color: #ffe9cf; }
+.brief-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+.brief-grid div {
+  background: rgba(255, 214, 160, .09); border: 1px solid rgba(255, 190, 110, .28);
+  border-radius: 10px; padding: 10px 6px;
+}
+.brief-grid span { display: block; font-size: 10px; letter-spacing: .22em; color: #ffb877; margin-bottom: 5px; }
+.brief-grid strong { font-size: 15px; }
+button {
+  font: inherit; font-weight: 800; font-size: 17px; color: #2a1608; cursor: pointer;
+  background: linear-gradient(180deg, #ffd98a, #ff9d4d); border: 0; border-radius: 999px;
+  padding: 13px 30px; box-shadow: 0 8px 24px rgba(255, 140, 60, .45);
+}
+button:hover { filter: brightness(1.07); }
+.keys { font-size: 12.5px; color: #d9c6ae; margin-bottom: 0; }
+#debrief-lines { text-align: left; margin: 6px auto 20px; width: fit-content; font-size: 17px; line-height: 1.9; }
+#debrief-lines b { color: #ffd98a; }
+#toast {
+  position: absolute; left: 50%; top: 13%; transform: translateX(-50%);
+  padding: 10px 26px; border-radius: 999px; font-weight: 800; font-size: 20px; letter-spacing: .04em;
+  background: rgba(30, 20, 54, .82); border: 1px solid rgba(255, 205, 130, .7); color: #ffe6bd;
+  pointer-events: none; white-space: nowrap;
+}
